@@ -1,9 +1,10 @@
 const root = document.documentElement;
-const preference = matchMedia('(prefers-color-scheme: dark)');
-/** @returns {void} */
+const scheme = matchMedia('(prefers-color-scheme: dark)');
+/** Align native rendering with the active platform or system theme. @returns {void} */
 function syncTheme() {
-  root.classList.toggle('dark-mode', root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && preference.matches));
+  const mode = root.dataset.theme;
+  root.style.colorScheme = mode === 'light' || mode === 'dark' ? mode : scheme.matches ? 'dark' : 'light';
 }
-preference.addEventListener('change', syncTheme);
-new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 syncTheme();
+scheme.addEventListener('change', syncTheme);
+new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
